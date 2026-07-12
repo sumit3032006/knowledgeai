@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KnowledgeAI{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dark-mode.css" id="theme-link">
+    {% block head %}{% endblock %}
+</head>
+<body class="light-theme">
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">KnowledgeAI</a>
+            <div class="nav-links">
+                {% if user %}
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/documents">Documents</a>
+                    <a href="/chat">Chat</a>
+                    <a href="/profile">Profile</a>
+                    <a href="/logout" id="logout-btn">Logout</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                {% endif %}
+                <button id="theme-toggle">Toggle Dark Mode</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 KnowledgeAI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/theme.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

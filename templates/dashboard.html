@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - KnowledgeAI{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="/dashboard" class="active">Overview</a></li>
+                <li><a href="/documents">My Documents</a></li>
+                <li><a href="/chat">Chat Interface</a></li>
+                <li><a href="/settings">Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <section class="main-content">
+        <h1>Welcome, {{ user.full_name or user.email }}</h1>
+        <div class="stats-cards">
+            <div class="card">
+                <h3>Total Documents</h3>
+                <p id="doc-count">Loading...</p>
+            </div>
+            <div class="card">
+                <h3>Storage Used</h3>
+                <p id="storage-used">Loading...</p>
+            </div>
+            <div class="card">
+                <h3>Recent Activity</h3>
+                <ul id="recent-activity">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Documents - KnowledgeAI{% endblock %}
+
+{% block content %}
+<div class="documents-page">
+    <div class="header-actions">
+        <h1>My Documents</h1>
+        <button id="upload-trigger" class="btn-primary">Upload New</button>
+    </div>
+
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Upload Document</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>Drag & Drop files here or click to browse</p>
+                <input type="file" id="file-input" accept=".pdf,.docx,.pptx,.xlsx,.txt,.png,.jpg,.jpeg,.bmp,.tiff" multiple hidden>
+            </div>
+            <div id="upload-progress-container"></div>
+        </div>
+    </div>
+
+    <div class="folder-system">
+        <div id="folder-list">
+            <!-- Folders will be rendered here -->
+        </div>
+    </div>
+
+    <div class="document-list">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Status</th>
+                    <th>Uploaded At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="document-table-body">
+                <!-- Documents will be rendered here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/upload.js"></script>
+<script src="/static/js/documents.js"></script>
+{% endblock %}

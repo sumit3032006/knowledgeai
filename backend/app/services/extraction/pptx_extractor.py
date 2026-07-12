@@ -1,0 +1,16 @@
+
+from pptx import Presentation
+
+class PptxExtractor:
+    @staticmethod
+    def extract_text(file_path: str) -> str:
+        text = ""
+        try:
+            prs = Presentation(file_path)
+            for slide in prs.slides:
+                for shape in slide.shapes:
+                    if hasattr(shape, "text"):
+                        text += shape.text + "\n"
+        except Exception as e:
+            print(f"Error extracting PPTX: {e}")
+        return text

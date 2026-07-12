@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block title %}Flashcards - KnowledgeAI{% endblock %}
+
+{% block content %}
+<div class="flashcards-page">
+    <h1>Flashcards Generator</h1>
+    <div class="controls">
+        <select id="doc-select">
+            <option value="">Select a document</option>
+        </select>
+        <button id="generate-btn" class="btn-primary">Generate Flashcards</button>
+    </div>
+
+    <div id="flashcards-container" class="flashcards-grid">
+        <!-- Flashcards will appear here -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/flashcards.js"></script>
+{% endblock %}

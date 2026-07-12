@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - KnowledgeAI{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <h1>Admin Dashboard</h1>
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Total Users</h3>
+            <p id="total-users">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>Total Documents</h3>
+            <p id="total-docs">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>Storage Used</h3>
+            <p id="total-storage">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>AI Requests</h3>
+            <p id="ai-requests">Loading...</p>
+        </div>
+    </div>
+
+    <div class="admin-actions">
+        <a href="/admin/logs" class="btn-secondary">View Logs</a>
+        <a href="/admin/settings" class="btn-secondary">Global Settings</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}
